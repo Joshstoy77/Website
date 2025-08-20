@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name – Portfolio</title>
+  <meta name="description" content="A colorful, one-page developer portfolio." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config for playful, colorful palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Inter', 'Helvetica', 'Arial', 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'],
+            body: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Inter', 'Helvetica', 'Arial', 'Noto Sans']
+          },
+          boxShadow: {
+            glow: '0 10px 30px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08)'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-6px)' }
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(255,255,255,0.6)' },
+              '50%': { boxShadow: '0 0 0 12px rgba(255,255,255,0)' }
+            },
+            hue: {
+              '0%': { filter: 'hue-rotate(0deg)' },
+              '100%': { filter: 'hue-rotate(360deg)' }
+            }
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            pulseGlow: 'pulseGlow 2.2s ease-in-out infinite',
+            hue: 'hue 14s linear infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth scrolling */
+    html { scroll-behavior: smooth; }
+
+    /* Animated gradient backdrop */
+    .gradient-bg {
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255, 0, 128, .25), transparent 60%),
+                  radial-gradient(1000px 500px at 90% 20%, rgba(0, 200, 255, .25), transparent 60%),
+                  radial-gradient(1000px 500px at 40% 90%, rgba(0, 255, 170, .25), transparent 60%),
+                  linear-gradient(120deg, #0f172a 0%, #111827 100%);
+    }
+    /* Glass card */
+    .glass {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    /* Colorful underline */
+    .underline-splash {
+      background-image: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6, #f59e0b);
+      background-size: 300% 3px;
+      background-position: left;
+      transition: background-position .6s ease;
+      padding-bottom: .15rem;
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6, #f59e0b) 1;
+    }
+    a.link-fun:hover .underline-splash { background-position: right; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 gradient-bg">
+  <!-- Top nav -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-black/30 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-semibold tracking-tight">
+        <span class="inline-flex h-8 w-8 rounded-xl bg-gradient-to-tr from-cyan-400 via-fuchsia-400 to-amber-300 animate-hue"></span>
+        <span>Your Name</span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-2">
+        <a href="#about" class="px-3 py-2 rounded-xl hover:bg-white/10">About</a>
+        <a href="#projects" class="px-3 py-2 rounded-xl hover:bg-white/10">Projects</a>
+        <a href="#skills" class="px-3 py-2 rounded-xl hover:bg-white/10">Skills</a>
+        <a href="#contact" class="px-3 py-2 rounded-xl hover:bg-white/10">Contact</a>
+        <a href="https://github.com/yourusername" target="_blank" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20">GitHub</a>
+      </nav>
+      <button id="themeToggle" aria-label="Toggle theme" class="sm:hidden px-3 py-2 rounded-xl bg-white/10">☀️/🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative">
+    <div class="max-w-6xl mx-auto px-4 pt-16 pb-10 md:pt-24 md:pb-20">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="uppercase tracking-widest text-white/70">Hello, I'm</p>
+          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+            <span class="bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-amber-300 bg-clip-text text-transparent">Your Name</span>
+          </h1>
+          <p class="mt-4 text-lg text-white/80">
+            Full‑stack developer crafting delightful web experiences. I love building tools, shipping fast, and learning in public.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#projects" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300 text-slate-900 font-semibold shadow-glow hover:opacity-95 transition">
+              View Projects
+            </a>
+            <a href="https://github.com/yourusername" target="_blank" class="px-5 py-3 rounded-2xl glass font-semibold hover:bg-white/10 transition inline-flex items-center gap-2">
+              <!-- GitHub icon -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49l-.01-1.72c-2.78.62-3.37-1.2-3.37-1.2-.46-1.2-1.14-1.52-1.14-1.52-.93-.65.07-.64.07-.64 1.03.07 1.58 1.09 1.58 1.09.91 1.59 2.38 1.13 2.96.87.09-.67.36-1.13.66-1.39-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .85-.28 2.78 1.05a9.3 9.3 0 0 1 5.06 0c1.92-1.33 2.78-1.05 2.78-1.05.55 1.42.2 2.47.1 2.73.64.72 1.02 1.64 1.02 2.76 0 3.94-2.34 4.8-4.57 5.06.37.33.71.98.71 1.98l-.01 2.93c0 .27.18.6.68.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" clip-rule="evenodd"/>
+              </svg>
+              GitHub
+            </a>
+          </div>
+
+          <div class="mt-6 flex items-center gap-4 text-sm text-white/70">
+            <div class="flex -space-x-2">
+              <span class="inline-flex h-8 w-8 rounded-xl bg-cyan-400/80 animate-float"></span>
+              <span class="inline-flex h-8 w-8 rounded-xl bg-fuchsia-400/80 animate-float" style="animation-delay:.4s"></span>
+              <span class="inline-flex h-8 w-8 rounded-xl bg-amber-300/80 animate-float" style="animation-delay:.8s"></span>
+            </div>
+            <span class="underline-splash">Open to new opportunities</span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute inset-0 blur-3xl opacity-60 animate-hue"
+               style="background: conic-gradient(from 90deg, #22d3ee, #a78bfa, #f472b6, #f59e0b, #22d3ee); border-radius: 2rem;"></div>
+          <div class="relative glass rounded-3xl p-6 md:p-10 shadow-glow">
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-3xl font-black">5+</div>
+                <div class="text-white/70">Years Experience</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-3xl font-black">30+</div>
+                <div class="text-white/70">Projects Shipped</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-3xl font-black">∞</div>
+                <div class="text-white/70">Curiosity</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-3xl font-black">100%</div>
+                <div class="text-white/70">Remote Ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Socials -->
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="link-fun inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10" href="mailto:you@example.com">
+          <span class="underline-splash">Email</span>
+        </a>
+        <a class="link-fun inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10" target="_blank" href="https://www.linkedin.com/in/yourusername">
+          <span class="underline-splash">LinkedIn</span>
+        </a>
+        <a class="link-fun inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10" target="_blank" href="https://twitter.com/yourusername">
+          <span class="underline-splash">Twitter/X</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-extrabold">About <span class="bg-gradient-to-r from-amber-300 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">Me</span></h2>
+      <p class="mt-4 text-white/80 leading-relaxed max-w-3xl">
+        I'm a developer who enjoys turning ideas into polished products. My happy place is the overlap of
+        delightful UI, robust engineering, and meaningful impact. I work across the stack: from accessible front‑ends
+        to scalable back‑ends and CI/CD.
+      </p>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="glass p-6 rounded-2xl">
+          <h3 class="font-semibold text-lg">What I’m best at</h3>
+          <ul class="mt-3 space-y-2 text-white/80 list-disc list-inside">
+            <li>React, TypeScript, Node</li>
+            <li>Design systems & accessibility</li>
+            <li>APIs, databases, cloud</li>
+          </ul>
+        </div>
+        <div class="glass p-6 rounded-2xl">
+          <h3 class="font-semibold text-lg">I care about</h3>
+          <ul class="mt-3 space-y-2 text-white/80 list-disc list-inside">
+            <li>Performance & DX</li>
+            <li>Automated testing</li>
+            <li>Clear docs & code reviews</li>
+          </ul>
+        </div>
+        <div class="glass p-6 rounded-2xl">
+          <h3 class="font-semibold text-lg">Currently learning</h3>
+          <ul class="mt-3 space-y-2 text-white/80 list-disc list-inside">
+            <li>WebGL & creative coding</li>
+            <li>Edge runtimes</li>
+            <li>LLM toolchains</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-6 flex-wrap">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Featured <span class="bg-gradient-to-r from-cyan-300 via-emerald-300 to-amber-300 bg-clip-text text-transparent">Projects</span></h2>
+        <a class="px-4 py-2 rounded-xl glass hover:bg-white/10" target="_blank" href="https://github.com/yourusername?tab=repositories">See all on GitHub</a>
+      </div>
+
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Project Card -->
+        <article class="group rounded-2xl glass overflow-hidden hover:translate-y-[-4px] transition-transform">
+          <div class="h-36 bg-gradient-to-br from-cyan-400 via-fuchsia-400 to-amber-300 opacity-80 group-hover:opacity-100 transition"></div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Project One</h3>
+            <p class="mt-2 text-white/80 text-sm">A short description of the project. What it does, why it's cool, and what you learned.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs text-white/80">
+              <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/10">React</span>
+              <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/10">TypeScript</span>
+              <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/10">API</span>
+            </div>
+            <div class="mt-4 flex gap-3">
+              <a class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 hover:bg-white/20" target="_blank" href="https://github.com/yourusername/project-one">Code</a>
+              <a class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 hover:bg-white/20" target="_blank" href="#">Demo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="group rounded-2xl glass overflow-hidden hover:translate-y-[-4px] transition-transform">
+          <div class="h-36 bg-gradient-to-br from-emerald-400 via-sky-400 to-fuchsia-400 opacity-80 group-hover:opacity-100 transition"></div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Project Two</h3>
+            <p class="mt-2 text-white/80 text-sm">Another great project with a fun technical challenge or user problem solved elegantly.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs text-white/80">
+              <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/10">Next.js</span>
+              <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/10">Prisma</span>
+              <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/10">Postgres</span>
+            </div>
+            <div class="mt-4 flex gap-3">
+              <a class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 hover:bg-white/20" target="_blank" href="https://github.com/yourusername/project-two">Code</a>
+              <a class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 hover:bg-white/20" target="_blank" href="#">Demo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="group rounded-2xl glass overflow-hidden hover:translate-y-[-4px] transition-transform">
+          <div class="h-36 bg-gradient-to-br from-rose-400 via-amber-300 to-cyan-400 opacity-80 group-hover:opacity-100 transition"></div>
+          <div class="p-5">
+            <h3 class="font-semibold text-lg">Project Three</h3>
+            <p class="mt-2 text-white/80 text-sm">Describe a project users can try now. Link to a live demo if possible.</p>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs text-white/80">
+              <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/10">Svelte</span>
+              <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/10">Go</span>
+              <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/10">WebSockets</span>
+            </div>
+            <div class="mt-4 flex gap-3">
+              <a class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 hover:bg-white/20" target="_blank" href="https://github.com/yourusername/project-three">Code</a>
+              <a class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/10 hover:bg-white/20" target="_blank" href="#">Demo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Skills & <span class="bg-gradient-to-r from-fuchsia-300 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">Tooling</span></h2>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass p-5 rounded-2xl">
+          <h4 class="font-semibold">Frontend</h4>
+          <p class="text-white/80 text-sm mt-2">React, Next.js, TypeScript, Tailwind, Accessibility</p>
+        </div>
+        <div class="glass p-5 rounded-2xl">
+          <h4 class="font-semibold">Backend</h4>
+          <p class="text-white/80 text-sm mt-2">Node, Express, PostgreSQL, GraphQL, REST</p>
+        </div>
+        <div class="glass p-5 rounded-2xl">
+          <h4 class="font-semibold">DevOps</h4>
+          <p class="text-white/80 text-sm mt-2">Docker, CI/CD, Vercel, Fly.io, AWS</p>
+        </div>
+        <div class="glass p-5 rounded-2xl">
+          <h4 class="font-semibold">Extras</h4>
+          <p class="text-white/80 text-sm mt-2">Jest, Playwright, Storybook, Figma</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-extrabold">Say <span class="bg-gradient-to-r from-amber-300 via-rose-300 to-fuchsia-300 bg-clip-text text-transparent">Hello</span></h2>
+          <p class="mt-4 text-white/80">Have a question, an opportunity, or just want to connect? My inbox is open.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="mailto:you@example.com" class="px-5 py-3 rounded-2xl bg-white/10 border border-white/10 hover:bg-white/20">Email me</a>
+            <a href="https://github.com/yourusername" target="_blank" class="px-5 py-3 rounded-2xl bg-white/10 border border-white/10 hover:bg-white/20">GitHub</a>
+            <a href="https://cal.com/yourusername" target="_blank" class="px-5 py-3 rounded-2xl bg-white/10 border border-white/10 hover:bg-white/20">Book a call</a>
+          </div>
+        </div>
+        <form class="glass p-6 rounded-2xl grid gap-4">
+          <div>
+            <label class="text-sm text-white/70">Name</label>
+            <input type="text" placeholder="Ada Lovelace" class="mt-1 w-full rounded-xl bg-white/10 border border-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-fuchsia-400"/>
+          </div>
+          <div>
+            <label class="text-sm text-white/70">Email</label>
+            <input type="email" placeholder="you@example.com" class="mt-1 w-full rounded-xl bg-white/10 border border-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-cyan-400"/>
+          </div>
+          <div>
+            <label class="text-sm text-white/70">Message</label>
+            <textarea placeholder="Tell me about your project…" rows="4" class="mt-1 w-full rounded-xl bg-white/10 border border-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-amber-300"></textarea>
+          </div>
+          <button type="button" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300 text-slate-900 font-semibold shadow-glow hover:opacity-95 transition">
+            Send (demo)
+          </button>
+          <p class="text-xs text-white/60">This is a demo form; wire it to your backend or form service.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-10 text-sm text-white/70 flex flex-wrap items-center justify-between gap-4">
+      <p>© <span id="year"></span> Your Name. Built with ❤️ & Tailwind.</p>
+      <div class="flex items-center gap-3">
+        <a class="underline-splash" target="_blank" href="https://github.com/yourusername/your-portfolio">Source</a>
+        <a class="underline-splash" target="_blank" href="https://github.com/yourusername">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple theme toggle (light/dark glass vibes)
+    const btn = document.getElementById('themeToggle');
+    btn?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('invert');
+    });
+  </script>
+</body>
+</html>
